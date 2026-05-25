@@ -1,0 +1,26 @@
+Soccer Stars — arte importada do WhatsApp
+==========================================
+
+Pasta no projeto:
+  Assets/_SoccerStars/Art/ImportedWhatsApp/
+
+Ficheiros (renomeados para evitar espaços longos):
+  SoccerStars_Atlas.png          — folha principal (personagens / animações)
+  SoccerStars_Atlas_variant.png  — variante da folha
+  SoccerStars_Backdrop.jpeg      — usado como fundo do estádio na demo (Build Demo Scene)
+  SoccerStars_Extra01 … Extra05  — imagens extra (podes trocar o backdrop no Inspector)
+
+Menus Unity:
+  Soccer Stars → Configure imported WhatsApp art (Sprite 2D)
+    — força tipo Sprite, filtro Point nos PNG (pixel art) e Bilinear nos JPEG.
+
+  Soccer Stars → Build Demo Scene
+    — configura as texturas e, se existir SoccerStars_Backdrop.jpeg, cria "StadiumBackdrop".
+
+Atlas (vários sprites numa imagem):
+  Abre SoccerStars_Atlas.png → Inspector → Sprite Mode: Multiple → Sprite Editor → fatia
+  cada frame / cabeça. Depois podes arrastar sprites para substituir bola / jogadores
+  (trocar SpriteRenderer no Prefab ou na cena).
+
+Se adicionares ficheiros novos a ImportedWhatsApp, corre de novo
+"Configure imported WhatsApp art" antes de testar.

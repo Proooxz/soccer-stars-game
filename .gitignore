@@ -1,0 +1,37 @@
+# Unity generated folders
+/Library/
+/Temp/
+/Obj/
+/Build/
+/Builds/
+/Logs/
+/UserSettings/
+/MemoryCaptures/
+
+# IDE/editor local files
+/.vs/
+/.vscode/
+/.cursor/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Unity crash/build output
+sysinfo.txt
+*.stackdump
+*.apk
+*.aab
+*.unitypackage
+
+# Local secrets
+Assets/StreamingAssets/soccer_stars_supabase.json
