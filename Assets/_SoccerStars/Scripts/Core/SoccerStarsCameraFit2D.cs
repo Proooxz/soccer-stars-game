@@ -12,13 +12,14 @@ namespace SoccerStars.Core
     public sealed class SoccerStarsCameraFit2D : MonoBehaviour
     {
         [Tooltip("Metade da largura do mundo a mostrar (campo + bancadas ~19).")]
-        public float halfVisibleWorldWidth = 27f;
+        public float halfVisibleWorldWidth = 19f;
 
         [Tooltip("Metade da altura mínima do mundo (céu + relvado ~11).")]
         public float halfVisibleWorldHeight = 11f;
 
-        public bool fitBackdropWidth = true;
+        public bool fitBackdropWidth = false;
         public float backdropHorizontalPadding = 0.35f;
+        public bool stretchBackdropToCameraWidth = true;
 
         Camera _cam;
         SpriteRenderer _backdrop;
@@ -44,6 +45,27 @@ namespace SoccerStars.Core
 
             var sizeForWidth = targetHalfWidth / aspect;
             _cam.orthographicSize = Mathf.Max(halfVisibleWorldHeight, sizeForWidth);
+            FitBackdropToCameraWidth(aspect);
+        }
+
+        void FitBackdropToCameraWidth(float aspect)
+        {
+            if (!stretchBackdropToCameraWidth)
+                return;
+
+            if (_backdrop == null)
+                _backdrop = GameObject.Find("StadiumBackdrop")?.GetComponent<SpriteRenderer>();
+            if (_backdrop == null || _backdrop.sprite == null)
+                return;
+
+            var spriteWidth = _backdrop.sprite.bounds.size.x;
+            if (spriteWidth <= 0.001f)
+                return;
+
+            var visibleWidth = _cam.orthographicSize * aspect * 2f;
+            var scale = _backdrop.transform.localScale;
+            scale.x = visibleWidth / spriteWidth;
+            _backdrop.transform.localScale = scale;
         }
     }
 }

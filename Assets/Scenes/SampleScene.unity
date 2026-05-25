@@ -723,10 +723,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a4e2f1d3c5b60798af2e1d4c6b8a0f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoccerStars.Core.SoccerStarsCameraFit2D
-  halfVisibleWorldWidth: 27
+  halfVisibleWorldWidth: 19
   halfVisibleWorldHeight: 11
-  fitBackdropWidth: 1
+  fitBackdropWidth: 0
   backdropHorizontalPadding: 0.35
+  stretchBackdropToCameraWidth: 1
 --- !u!1 &596651582
 GameObject:
   m_ObjectHideFlags: 0
